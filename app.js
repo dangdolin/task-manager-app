@@ -494,6 +494,7 @@ const Dashboard = {
                 this.updateActiveNav(item);
                 this.render();
             });
+           //fix loi 500 khi search
         });
         document.querySelectorAll('.nav-item[data-priority]').forEach(item => {
             item.addEventListener('click', (e) => {
