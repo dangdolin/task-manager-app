@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ứng dụng Quản lý Công việc - Task Manager Demo cho Seminar Kiểm thử Phần mềm">
+    <title>TaskFlow - Quản lý Công việc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Pages -->
+        <div id="auth-container" class="auth-container">
+            <div class="auth-bg-decoration">
+                <div class="auth-bg-circle auth-bg-circle-1"></div>
+                <div class="auth-bg-circle auth-bg-circle-2"></div>
+                <div class="auth-bg-circle auth-bg-circle-3"></div>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-page" class="auth-card glass-card">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <span class="logo-icon">✦</span>
+                        <span class="logo-text">TaskFlow</span>
+                    </div>
+                    <h1>Đăng nhập</h1>
+                    <p class="auth-subtitle">Chào mừng bạn trở lại!</p>
+                </div>
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <span class="error-message" id="login-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Mật khẩu</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="login-password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+                            <button type="button" class="toggle-password" id="toggle-login-password" aria-label="Hiện mật khẩu">👁</button>
+                        </div>
+                        <span class="error-message" id="login-password-error"></span>
+                    </div>
+                    <div class="form-alert" id="login-alert"></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+                        <span class="btn-text">Đăng nhập</span>
+                        <span class="btn-loader" style="display:none;"></span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Chưa có tài khoản? <a href="#" id="show-register" class="auth-link">Đăng ký ngay</a></p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-page" class="auth-card glass-card" style="display:none;">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <span class="logo-icon">✦</span>
+                        <span class="logo-text">TaskFlow</span>
+                    </div>
+                    <h1>Đăng ký</h1>
+                    <p class="auth-subtitle">Tạo tài khoản mới để bắt đầu</p>
+                </div>
+                <form id="register-form" novalidate>
+                    <div class="form-group">
+                        <label for="register-name">Họ và tên</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="register-name" name="name" placeholder="Nguyễn Văn A" autocomplete="name" required>
+                        </div>
+                        <span class="error-message" id="register-name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="register-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <span class="error-message" id="register-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Mật khẩu</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="register-password" name="password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" id="toggle-register-password" aria-label="Hiện mật khẩu">👁</button>
+                        </div>
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+                            <span class="strength-text" id="strength-text"></span>
+                        </div>
+                        <span class="error-message" id="register-password-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Xác nhận mật khẩu</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="register-confirm-password" name="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+                        </div>
+                        <span class="error-message" id="register-confirm-password-error"></span>
+                    </div>
+                    <div class="form-alert" id="register-alert"></div>
+                    <button type="submit" class="btn btn-primary btn-full" id="register-submit-btn">
+                        <span class="btn-text">Đăng ký</span>
+                        <span class="btn-loader" style="display:none;"></span>
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Đã có tài khoản? <a href="#" id="show-login" class="auth-link">Đăng nhập</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-container" class="dashboard-container" style="display:none;">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="auth-logo">
+                        <span class="logo-icon">✦</span>
+                        <span class="logo-text">TaskFlow</span>
+                    </div>
+                    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Đóng menu">✕</button>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-filter="all" id="nav-all">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-label">Tất cả</span>
+                        <span class="nav-count" id="count-all">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="todo" id="nav-todo">
+                        <span class="nav-icon">⏳</span>
+                        <span class="nav-label">Chưa làm</span>
+                        <span class="nav-count" id="count-todo">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="in-progress" id="nav-in-progress">
+                        <span class="nav-icon">🔄</span>
+                        <span class="nav-label">Đang làm</span>
+                        <span class="nav-count" id="count-in-progress">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="done" id="nav-done">
+                        <span class="nav-icon">✅</span>
+                        <span class="nav-label">Hoàn thành</span>
+                        <span class="nav-count" id="count-done">0</span>
+                    </a>
+                </nav>
+                <div class="sidebar-section">
+                    <h3 class="sidebar-section-title">Độ ưu tiên</h3>
+                    <a href="#" class="nav-item" data-priority="high" id="nav-high">
+                        <span class="nav-icon">🔴</span>
+                        <span class="nav-label">Cao</span>
+                        <span class="nav-count" id="count-high">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-priority="medium" id="nav-medium">
+                        <span class="nav-icon">🟡</span>
+                        <span class="nav-label">Trung bình</span>
+                        <span class="nav-count" id="count-medium">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-priority="low" id="nav-low">
+                        <span class="nav-icon">🟢</span>
+                        <span class="nav-label">Thấp</span>
+                        <span class="nav-count" id="count-low">0</span>
+                    </a>
+                </div>
+                <div class="sidebar-footer">
+                    <div class="user-info" id="user-info">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <div class="user-details">
+                            <span class="user-name" id="user-name">User</span>
+                            <span class="user-email" id="user-email">user@email.com</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-logout" id="logout-btn">
+                        <span>🚪</span> Đăng xuất
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Top Bar -->
+                <header class="top-bar">
+                    <div class="top-bar-left">
+                        <button class="hamburger" id="hamburger" aria-label="Mở menu">☰</button>
+                        <div class="search-wrapper" id="search-wrapper">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="search-input" placeholder="Tìm kiếm task..." aria-label="Tìm kiếm task">
+                            <button class="search-clear" id="search-clear" style="display:none;" aria-label="Xóa tìm kiếm">✕</button>
+                        </div>
+                    </div>
+                    <div class="top-bar-right">
+                        <div class="sort-wrapper">
+                            <label for="sort-select" class="sr-only">Sắp xếp</label>
+                            <select id="sort-select" class="sort-select">
+                                <option value="created-desc">Mới nhất</option>
+                                <option value="created-asc">Cũ nhất</option>
+                                <option value="deadline-asc">Deadline gần nhất</option>
+                                <option value="deadline-desc">Deadline xa nhất</option>
+                                <option value="priority-desc">Ưu tiên cao → thấp</option>
+                                <option value="priority-asc">Ưu tiên thấp → cao</option>
+                                <option value="title-asc">Tên A → Z</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-add-task" id="add-task-btn">
+                            <span>＋</span> Tạo Task
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-total">0</div>
+                        <div class="stat-label">Tổng task</div>
+                    </div>
+                    <div class="stat-card stat-card-progress">
+                        <div class="stat-number" id="stat-progress">0%</div>
+                        <div class="stat-label">Tiến độ</div>
+                    </div>
+                    <div class="stat-card stat-card-done">
+                        <div class="stat-number" id="stat-done">0</div>
+                        <div class="stat-label">Hoàn thành</div>
+                    </div>
+                    <div class="stat-card stat-card-overdue">
+                        <div class="stat-number" id="stat-overdue">0</div>
+                        <div class="stat-label">Quá hạn</div>
+                    </div>
+                </div>
+
+                <!-- Active Filter Indicator -->
+                <div class="active-filter" id="active-filter" style="display:none;">
+                    <span class="filter-label" id="filter-label">Đang lọc: Tất cả</span>
+                    <button class="btn btn-ghost btn-sm" id="clear-filter">✕ Xóa bộ lọc</button>
+                </div>
+
+                <!-- Task List -->
+                <div class="task-list-container">
+                    <div class="task-list" id="task-list">
+                        <!-- Tasks will be rendered here -->
+                    </div>
+                    <div class="empty-state" id="empty-state" style="display:none;">
+                        <div class="empty-icon">📝</div>
+                        <h2>Chưa có task nào</h2>
+                        <p>Nhấn nút "Tạo Task" để bắt đầu quản lý công việc của bạn</p>
+                    </div>
+                    <div class="no-results" id="no-results" style="display:none;">
+                        <div class="empty-icon">🔍</div>
+                        <h2>Không tìm thấy kết quả</h2>
+                        <p>Thử thay đổi từ khóa hoặc bộ lọc</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Task Modal -->
+        <div class="modal-overlay" id="task-modal" style="display:none;">
+            <div class="modal glass-card" role="dialog" aria-labelledby="modal-title">
+                <div class="modal-header">
+                    <h2 id="modal-title">Tạo Task Mới</h2>
+                    <button class="modal-close" id="modal-close" aria-label="Đóng">✕</button>
+                </div>
+                <form id="task-form" novalidate>
+                    <input type="hidden" id="task-id" value="">
+                    <div class="form-group">
+                        <label for="task-title">Tiêu đề <span class="required">*</span></label>
+                        <input type="text" id="task-title" name="title" placeholder="Nhập tiêu đề task" maxlength="200" required>
+                        <div class="char-count"><span id="title-char-count">0</span>/200</div>
+                        <span class="error-message" id="task-title-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">Mô tả</label>
+                        <textarea id="task-description" name="description" placeholder="Mô tả chi tiết task..." rows="3" maxlength="1000"></textarea>
+                        <div class="char-count"><span id="desc-char-count">0</span>/1000</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-priority">Độ ưu tiên</label>
+                            <select id="task-priority" name="priority">
+                                <option value="low">🟢 Thấp</option>
+                                <option value="medium" selected>🟡 Trung bình</option>
+                                <option value="high">🔴 Cao</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-status">Trạng thái</label>
+                            <select id="task-status" name="status">
+                                <option value="todo">⏳ Chưa làm</option>
+                                <option value="in-progress">🔄 Đang làm</option>
+                                <option value="done">✅ Hoàn thành</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-deadline">Hạn chót</label>
+                        <input type="date" id="task-deadline" name="deadline">
+                        <span class="error-message" id="task-deadline-error"></span>
+                    </div>
+                    <div class="form-alert" id="task-alert"></div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost" id="modal-cancel">Hủy</button>
+                        <button type="submit" class="btn btn-primary" id="task-submit-btn">
+                            <span class="btn-text">Tạo Task</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Delete Confirm Modal -->
+        <div class="modal-overlay" id="delete-modal" style="display:none;">
+            <div class="modal modal-sm glass-card" role="alertdialog" aria-labelledby="delete-title">
+                <div class="modal-header">
+                    <h2 id="delete-title">Xác nhận xóa</h2>
+                    <button class="modal-close" id="delete-modal-close" aria-label="Đóng">✕</button>
+                </div>
+                <div class="modal-body">
+                    <p>Bạn có chắc chắn muốn xóa task "<strong id="delete-task-name"></strong>"?</p>
+                    <p class="text-muted">Hành động này không thể hoàn tác.</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="delete-cancel">Hủy</button>
+                    <button type="button" class="btn btn-danger" id="delete-confirm">Xóa</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
